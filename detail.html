@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h1>{{ blog.title }}</h1>
+    {% if blog.photo %}
+      <img src="{{ blog.photo.url }}" class="img-fluid mb-3" alt="{{ blog.title }}">
+    {% endif %}
+    <p><strong>Author:</strong> {{ blog.author }}</p>
+    <p><strong>Posted on:</strong> {{ blog.created_at }}</p>
+    <p>{{ blog.content|linebreaks }}</p>
+    <a href="/" class="btn btn-secondary mt-3">← Back to Home</a>
+  </div>
+</section>
+{% endblock %}

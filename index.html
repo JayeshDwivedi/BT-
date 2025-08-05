@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Blog Posts</h1>
+  {% for blog in blogs %}
+    <div>
+      <h2>{{ blog.title }}</h2>
+      <p>By {{ blog.author }} on {{ blog.created_at }}</p>
+      <p>{{ blog.content|slice:":200" }}...</p>
+    </div>
+  {% empty %}
+    <p>No blog posts available.</p>
+  {% endfor %}
+{% endblock %}
